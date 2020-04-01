@@ -234,7 +234,8 @@ public class Example2 {
 }
 ```
 
-### Example 3
+### Example 3 - Options API
+A more modern API that allows custom options and their properties to be created and managed without having to go through using switch statements and maintaining lots of arg state yourself. 
 
 ```java
 package org.easylibs.options.examples;
@@ -360,7 +361,18 @@ public class Example3 {
 	}
 }
 ```
-### Example 4
+### Example 4 - BeanOption API
+Simplifying even further the creation of options using standard java beans. Turn at class field into a option by annotating it using the `@Arg` annotation. You can also annotate the declaring class which will implicitly make all fields, annotated or not, options.
+
+The key new method in Example 4 is the `Args.addAllBeans(Object...container)` method. The container can be any of the following in any combination:
+1. Static class - ie. addAllBeans(MyClass.class)
+1. Dynamic object - ie. addAllBeans(new MyObject())
+1. An array of containers - ie. addAllBeans(MyClass.class, new MyObject())
+1. A collection of containers - ie. addAllBeans(Arrays.asLIst(MyClass.class, new MyObject()))
+1. Or a combination of any of those recursively discovered and used
++ ie. addAllBeans(MyClass.class, new Object[] {MyClass2.class, new MyObject()}, Arrays.asList(MyClass3.class))
+
+ 
 ```java
 package org.easylibs.options.examples;
 
