@@ -120,7 +120,8 @@ public class Example2 {
 				"hello",
 				"there",
 		};
-
+```
+```java
 		/*
 		 * We set the long option that was selected on the command line. Instead of
 		 * index into options array as specified in the linux getopt(3) version, we
@@ -202,7 +203,8 @@ public class Example2 {
 				System.exit(1);
 			}
 		}
-
+```
+```java
 		/*
 		 * index() has the current index within the args array which is the first
 		 * unmatched arg
@@ -228,7 +230,9 @@ public class Example2 {
 	}
 }
 ```
+
 ### Example 3
+
 ```java
 package org.easylibs.options.examples;
 
@@ -271,7 +275,8 @@ public class Example3 {
 				"hello",
 				"there",
 		};
-
+```
+```java
 		try {
 
 			/* Setup and parse the command line arguments */
@@ -309,7 +314,8 @@ public class Example3 {
 			System.out.println("Unmatched args:");
 			final List<String> unmatched = parsed.getUnmatchedArgs();
 			unmatched.forEach(System.out::println);
-
+```
+```java
 			/* 2 ways to work with user options: getOption or findMatched */
 
 			/*
@@ -423,9 +429,9 @@ public class Example4 {
 					+ deleteDouble + ", verbose=" + verbose + ", create=" + create + ", c=" + c + ", file=" + file
 					+ "]";
 		}
-
 	}
-
+```
+```java
 	public static void main(String[] args) {
 		args = new String[] { // Override for example consistency
 
