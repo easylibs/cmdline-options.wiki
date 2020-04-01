@@ -51,7 +51,8 @@ public class Example1 {
 				System.exit(1);
 			}
 		}
-
+```
+```java
 		System.out.printf("flags=%d; tfnd=%d; nsecs=%d; optind=%d%n", flags, tfnd, nsecs, options.index());
 
 		if (options.index() >= args.length) {
@@ -146,7 +147,8 @@ public class Example2 {
 		 */
 		final PosixGetopt options = new PosixGetopt("abc:d:012", longopts, selected::set);
 		options.parseArgs(args);
-
+```
+```java
 		char opt;
 		while ((opt = options.getopt()) != PosixGetopt.NO_MORE_OPTIONS) {
 			switch (opt) {
@@ -162,7 +164,8 @@ public class Example2 {
 
 				break;
 			}
-
+```
+```java
 			case '0':
 			case '1':
 			case '2': {
@@ -303,7 +306,8 @@ public class Example3 {
 
 					/* Parse ARGs and match options */
 					.parse();
-
+```
+```java
 			/* All matched options */
 			System.out.println("-- Example 3:");
 			System.out.println("Matched options:");
@@ -331,7 +335,8 @@ public class Example3 {
 			if (add.isPresent()) {
 				System.out.printf("add this amount %d%n", add.value());
 			}
-
+```
+```java
 		} catch (UnrecognizedOptionException | InvalidOptionArgException e) {
 			System.err.printf("Usage: %s [-a|-b|-0|-1|-2] [-c arg] [-d arg]%n", "Example3");
 			System.err.printf("      "
@@ -421,7 +426,8 @@ public class Example4 {
 		private void setFilename(String file) {
 			this.file = file;
 		}
-
+```
+```java
 		@Override
 		public String toString() {
 			return "CmdlineState [a=" + a + ", b=" + b + ", d=" + d + ", zero=" + zero + ", one=" + one + ", two=" + two
@@ -461,7 +467,8 @@ public class Example4 {
 				"hello",
 				"there",
 		};
-
+```
+```java
 		/*
 		 * In this example we are going to use bean API to store our option values.
 		 * Beans extend regular SimpleOption but in addition to setting the value with
@@ -469,7 +476,6 @@ public class Example4 {
 		 * or bean setter method corresponds to an option. Annotation Arg is used to
 		 * mark and modify certain option attributes as well within the code.
 		 */
-
 		try {
 			/* Our option state container. Each field defines an option */
 			final CmdlineState cmdlineState = new CmdlineState();
@@ -491,7 +497,8 @@ public class Example4 {
 
 					/* Return a list of all unmatched args at the end of the command line */
 					.getUnmatchedArgs();
-
+```
+```java
 			/* Print out the state object fields */
 			System.out.println("-- Example 4:");
 			System.out.println(cmdlineState);
