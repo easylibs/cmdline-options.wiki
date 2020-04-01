@@ -228,3 +228,294 @@ public class Example2 {
 	}
 }
 ```
+### Example 3
+```java
+package org.easylibs.options.examples;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.easylibs.options.Args;
+import org.easylibs.options.InvalidOptionArgException;
+import org.easylibs.options.Option;
+import org.easylibs.options.UnrecognizedOptionException;
+
+public class Example3 {
+
+	public static void main(String[] args) {
+		args = new String[] {
+
+				/* short options */
+				"-abd",
+				"d-argument",
+				"-0",
+				"-1",
+				"-2",
+
+				/* long options */
+				"--add",
+				"123",
+				"--append",
+				"--delete-float=3.141952",
+				"--delete-double=3.141952",
+				"--verbose",
+				"--create",
+				"789",
+				"-c",
+				"987",
+				"--file",
+				"filename1",
+
+				/* non-option arguments */
+				"--",
+				"hello",
+				"there",
+		};
+
+		try {
+
+			/* Setup and parse the command line arguments */
+			final Args parsed = Args.of()
+					.setArgs(args)
+
+					/* Short options */
+					.add(Option.of("a"))
+					.add(Option.of("b"))
+					.add(Option.of("c", int.class))
+					.add(Option.of("d", String.class))
+					.add(Option.of("0"))
+					.add(Option.of("1"))
+					.add(Option.of("2"))
+
+					/* Long options */
+					.add(Option.of("add", int.class))
+					.add(Option.of("append"))
+					.add(Option.of("delete-float", float.class))
+					.add(Option.of("delete-double", double.class))
+					.add(Option.of("verbose"))
+					.add(Option.of("create", int.class))
+					.add(Option.of("file", String.class))
+
+					/* Parse ARGs and match options */
+					.parse();
+
+			/* All matched options */
+			System.out.println("-- Example 3:");
+			System.out.println("Matched options:");
+			final List<Option<?>> matched = parsed.getMatchedOptions();
+			matched.forEach(System.out::println);
+
+			/* Anything that was unmatched by the parser is stored here */
+			System.out.println("Unmatched args:");
+			final List<String> unmatched = parsed.getUnmatchedArgs();
+			unmatched.forEach(System.out::println);
+
+			/* 2 ways to work with user options: getOption or findMatched */
+
+			/*
+			 * Find methods always return a java Optional. Unmatched option with no command
+			 * line match, the returned optional will be empty, otherwise the Optional will
+			 * have the option with the commanline arg/value.
+			 */
+			final Optional<Option<Boolean>> a = parsed.findMatched("a", boolean.class);
+			a.ifPresent(opt -> System.out.println("Option A is found!"));
+
+			/* Get method will throw unchecked OptionNotFoundException if not found */
+			final Option<Integer> add = parsed.getOption("add", int.class);
+			if (add.isPresent()) {
+				System.out.printf("add this amount %d%n", add.value());
+			}
+
+		} catch (UnrecognizedOptionException | InvalidOptionArgException e) {
+			System.err.printf("Usage: %s [-a|-b|-0|-1|-2] [-c arg] [-d arg]%n", "Example3");
+			System.err.printf("      "
+					+ " [--add element]"
+					+ " [--append]"
+					+ " [--delete-float arg]"
+					+ " [--delete-double arg]"
+					+ " [--verbose]"
+					+ " [--create arg]"
+					+ " [--file arg]"
+					+ "%n");
+			System.exit(1);
+		}
+
+		/*
+		 * Next step: Example 4 - working with beans
+		 * 
+		 * A much easiest way to deal with many options is using the BeanOption API.
+		 * Example 4 demostrates its usage.
+		 */
+	}
+}
+```
+### Example 4
+```java
+package org.easylibs.options.examples;
+
+import java.util.List;
+
+import org.easylibs.options.Arg;
+import org.easylibs.options.Args;
+import org.easylibs.options.InvalidOptionArgException;
+import org.easylibs.options.UnrecognizedOptionException;
+
+public class Example4 {
+
+	/*
+	 * Note that we could've set the @Arg annotation on the class type which would
+	 * automatically make all fields options. For clarity, we annotated each field
+	 * and setter individually.
+	 */
+	private static class CmdlineState {
+
+		@Arg
+		boolean a;
+		
+		@Arg
+		static boolean b;
+		
+		@Arg
+		String d;
+
+		@Arg(name = "0")
+		boolean zero;
+		
+		@Arg(name = "1")
+		boolean one;
+		
+		@Arg(name = "2")
+		boolean two;
+
+		@Arg
+		int add;
+		
+		@Arg
+		boolean append;
+		
+		@Arg
+		float deleteFloat;
+		
+		@Arg
+		double deleteDouble;
+		
+		@Arg
+		boolean verbose;
+		
+		@Arg
+		int create;
+		
+		@Arg
+		int c;
+
+		String file;
+
+		/* Setter methods as options work fine as well */
+		@Arg(name = "file")
+		private void setFilename(String file) {
+			this.file = file;
+		}
+
+		@Override
+		public String toString() {
+			return "CmdlineState [a=" + a + ", b=" + b + ", d=" + d + ", zero=" + zero + ", one=" + one + ", two=" + two
+					+ ", add=" + add + ", append=" + append + ", deleteFloat=" + deleteFloat + ", deleteDouble="
+					+ deleteDouble + ", verbose=" + verbose + ", create=" + create + ", c=" + c + ", file=" + file
+					+ "]";
+		}
+
+	}
+
+	public static void main(String[] args) {
+		args = new String[] { // Override for example consistency
+
+				/* short options */
+				"-abd",
+				"d-argument",
+				"-0",
+				"-1",
+				"-2",
+
+				/* long options */
+				"--add",
+				"123",
+				"--append",
+				"--delete-float=3.141952",
+				"--delete-double=3.141952",
+				"--verbose",
+				"--create",
+				"789",
+				"-c",
+				"987",
+				"--file",
+				"filename1",
+
+				/* non-option arguments */
+				"--",
+				"hello",
+				"there",
+		};
+
+		/*
+		 * In this example we are going to use bean API to store our option values.
+		 * Beans extend regular SimpleOption but in addition to setting the value with
+		 * the option they also set the value in a container object or class. Each field
+		 * or bean setter method corresponds to an option. Annotation Arg is used to
+		 * mark and modify certain option attributes as well within the code.
+		 */
+
+		try {
+			/* Our option state container. Each field defines an option */
+			final CmdlineState cmdlineState = new CmdlineState();
+
+			/* Setup and parse the command line arguments */
+			final List<String> unmatched = Args.of()
+
+					/* These are the args from the command line we are going to parse */
+					.setArgs(args)
+
+					/*
+					 * The container cmdlineState is scanned and options are created for each
+					 * annotated field
+					 */
+					.addAllBeans(cmdlineState)
+
+					/* Do the command line parsing */
+					.parse()
+
+					/* Return a list of all unmatched args at the end of the command line */
+					.getUnmatchedArgs();
+
+			/* Print out the state object fields */
+			System.out.println("-- Example 4:");
+			System.out.println(cmdlineState);
+
+			/* Anything that was unmatched by the parser is stored here */
+			System.out.println("Unmatched args:");
+			unmatched.forEach(System.out::println);
+
+			/* The matched command line option values are set in the bean container */
+			assert cmdlineState.d.equals("d-argument");
+			assert cmdlineState.a == true;
+			assert CmdlineState.b == true; // Static fields work just the same
+			assert cmdlineState.c == 987;
+			assert cmdlineState.add == 123;
+			assert cmdlineState.file.equals("filename1");
+			assert cmdlineState.verbose == true;
+			/* etc... */
+
+		} catch (UnrecognizedOptionException | InvalidOptionArgException e) {
+			System.err.printf("Usage: %s [-a|-b|-0|-1|-2] [-c arg] [-d arg]%n", "Example4");
+			System.err.printf("      "
+					+ " [--add element]"
+					+ " [--append]"
+					+ " [--delete arg]"
+					+ " [--verbose]"
+					+ " [--create arg]"
+					+ " [--file arg]"
+					+ "%n");
+			System.exit(1);
+		}
+	}
+}
+```
