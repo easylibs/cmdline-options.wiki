@@ -1,4 +1,4 @@
-## Examples
+## Getopt API Examples
 The following are some examples of the different APIs.
 #### Example 1 - Getopt API for short options 
 This example demostrates how to use the getopt API. You will notice this is low level and a bit manual, just like the \*linx version is. However the footprint for this
