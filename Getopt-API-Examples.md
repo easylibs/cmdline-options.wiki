@@ -2,8 +2,8 @@
 The following are examples of the simple `Getopt` API. Getopt API, distributed in the `EasyLibs Getopt` package, is the smallest in physical size of roughly **14KB** in size and is made up of just two main java classes.
 
 This page has the following examples:
-1. *Example 1` - Getopt short options, where only the short posix single dash options are used
-1. *Example 2` - Getopt short and long options are both used
+1. *Example 1* - Getopt short options, where only the short posix single dash options are used
+1. *Example 2* - Getopt short and long options are both used
 
 #### Example 1 - Getopt API for short options 
 This example demostrates how to use the getopt API. You will notice this is low level and a bit manual, just like the \*linx version is. However the footprint for this
