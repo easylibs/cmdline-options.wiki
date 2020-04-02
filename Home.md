@@ -13,3 +13,9 @@ The primary reason for this, is library size and the sophistication needed. Most
 1. **Parser API*** (~80KB)* - adds another layer of sophysticated API where options can be grouped into groups in a tree group and option graph. Additionally mutliple commandline dialects can be provided such as Windows' command line options. Large configuration sets can be imported from text files which make it super easy to define large sets of options. For example, the entire GCC/G++ command line options can be found under the example directory, where each option is described one per line as a short definition. Additionally the commands are grouped into groups and super-compound options.
 
 > **Note**: each package is standalone and contains all of the prerequisites. Upgrading from lower level API to higher is easy by just replacing the distribution package with the API level needed. Code will not break during such upgrades. 
+## Introduction
+### Options API
+The `Options` API is defined by three main interfaces:
+1. `Args` interface - focal point of your application where all the options are defined and command line arguments are parsed
+1. `Option` interface - provides factory methods for creating simple user options which will be initialized with values from the command line, where appropriate
+1. `BeanOption` interface - 
