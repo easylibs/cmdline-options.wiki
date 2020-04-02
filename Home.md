@@ -7,10 +7,10 @@ This library has 3 progressively more advanced layers of API for command line pa
 
 The primary reason for this, is library size and the sophistication needed. Most developers are mainly concerned with library size and do not need a lot of the more advanced features which may be offered.
 ### Summary of the APIs
-1. **Getopt API** *(~14KB) *- a 2 class API which follows closely the Unix/Linux GNU Getopt api **see getopt(3)**
+1. **Getopt SDK** *(~14KB) *- a 2 class API which follows closely the Unix/Linux GNU Getopt api **see getopt(3)**
  of the linux manpage
-1. **Options API** *(~35KB)* -adds a java layer of easy to use API such as *BeanOptions* for setting options directly into class fields and setters
-1. **Parser API*** (~80KB)* - adds another layer of sophysticated API where options can be grouped into groups in a tree group and option graph. Additionally mutliple commandline dialects can be provided such as Windows' command line options. Large configuration sets can be imported from text files which make it super easy to define large sets of options. For example, the entire GCC/G++ command line options can be found under the example directory, where each option is described one per line as a short definition. Additionally the commands are grouped into groups and super-compound options.
+1. **Options SDK** *(~35KB)* -adds a java layer of easy to use API such as *BeanOptions* for setting options directly into class fields and setters
+1. **Parser SDK*** (~80KB)* - adds another layer of sophisticated API where options can be grouped into groups in a tree group and option graph. Additionally multiple command-line dialects can be provided such as Windows' command line options. Large configuration sets can be imported from text files which make it super easy to define large sets of options. For example, the entire GCC/G++ command line options can be found under the example directory, where each option is described one per line as a short definition. Additionally the commands are grouped into groups and super-compound options.
 
 > **Note**: each package is standalone and contains all of the prerequisites. Upgrading from lower level API to higher is easy by just replacing the distribution package with the API level needed. Code will not break during such upgrades. 
 ## Introduction
