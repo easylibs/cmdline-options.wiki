@@ -15,5 +15,19 @@ properties.setProperty("filenames", "");
 properties.setProperty("write-on-exit", "");
 
 /* Error handling done using default error handler */
-PropertiesArgs.ofOptional(argv, properties);
+final Optional<Args> argsOptional = PropertiesArgs.ofOptional(argv, properties);
+if (argsOptional.isPresent()) {
+	final Args args = argsOptional.get();
+
+	/* Print out the state object fields */
+	System.out.println("-- Example 7 - matched options:");
+	args.getMatchedOptions().forEach(System.out::println);
+	System.out.println();
+
+	System.out.println("Unmatched options:");
+	args.getUnmatchedOptions().forEach(System.out::println);
+	System.out.println();
+
+	System.out.printf("Example 7: Properties=" + properties);
+}
 ```
