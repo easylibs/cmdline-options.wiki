@@ -10,8 +10,8 @@ The following examples are presented in this section:
 ### Example 6 - Custom error handler
 ```java
 /*
- * Optional is set if no errors occur, otherwise our custom error handler is called and
- * Optional is empty {@code argsOption == Option.empty()}
+ * Optional is set if no errors occur, otherwise our custom error handler is 
+ * called and Optional is empty {@code argsOption == Option.empty()}
  */
 Optional<Args> argsOptional = BeanArgs.ofOptional(argv, Example6.class, exception -> {
 	
