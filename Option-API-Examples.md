@@ -1,7 +1,18 @@
 # Option API Examples
-`Option API` is a more modern API and higher level then `Getopt API` discussed in the introduction. With `Options` there is no need for loops or case statements to consume the command line state into your application.
+`Option API` is a higher level API than `Getopt API` discussed in the introduction. With `Options` there is no need for loops or case statements to consume the command line state into your application.
 
 The following examples are presented in this section:
-1. *Example 3* - simple options 
-1. *Example 4* - bean options
-1. *Example 5* - bean options with collections, arrays and enums
+1. *Example 3* - simple options using basic setup
+1. *Example 4* - bean options using primitive types
+1. *Example 5* - bean options using collections, arrays and enums
+1. *Example 6* - custom error handler
+1. *Example 7* - property options defined using standard java `Properties` object
+
+### Example 7 - Using standard java `Properties`
+```java
+final Properties properties = new Properties();
+properties.setProperty("filenames", "");
+properties.setProperty("write-on-exit", "");
+/* Error handling done using default error handler */
+PropertiesArgs.ofOptional(argv, properties);
+```
