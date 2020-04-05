@@ -43,7 +43,7 @@ final Properties properties = new Properties();
 properties.setProperty("filenames", "");
 properties.setProperty("write-on-exit", "");
 
-/* Implicit error handler is Arg::printError, Option is empty on any errors */
+/* Implicit error handler is Arg::printError, Optional is empty on any errors */
 final Optional<Args> argsOptional = PropertiesArgs.ofOptional(argv, properties);
 if (argsOptional.isPresent()) {
 	final Args args = argsOptional.get();
