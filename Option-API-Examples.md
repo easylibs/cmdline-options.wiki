@@ -60,3 +60,18 @@ if (argsOptional.isPresent()) {
 	System.out.printf("Example 7: Properties=" + properties);
 }
 ```
+Input:
+``
+shell: --filenames=f1,f2,f3,f4,f5 --write-on-exit
+``
+
+Output:
+``
+-- Example 7 - matched options:
+Option [name='write-on-exit', arg-optional, matches=1, Properties [write-on-exit], type=String]
+Option [name='filenames', value='f1,f2,f3,f4,f5', arg-optional, matches=1, Properties [filenames], type=String]
+
+Unmatched options:
+
+Example 7: Properties={write-on-exit=1, filenames=f1,f2,f3,f4,f5}
+``
