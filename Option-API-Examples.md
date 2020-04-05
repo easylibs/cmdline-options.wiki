@@ -13,7 +13,7 @@ The following examples are presented in this section:
  * Optional is set if no errors occur, otherwise our custom error handler is called and
  * Optional is empty {@code argsOption == Option.empty()}
  */
-final Optional<Args> argsOptional = BeanArgs.ofOptional(argv, Example6.class, exception -> {
+Optional<Args> argsOptional = BeanArgs.ofOptional(argv, Example6.class, exception -> {
 	
 	/* this is the error handler code, we simply print out the error */
 	Args.printError(exception);
