@@ -13,6 +13,7 @@ The following examples are presented in this section:
 final Properties properties = new Properties();
 properties.setProperty("filenames", "");
 properties.setProperty("write-on-exit", "");
+
 /* Error handling done using default error handler */
 PropertiesArgs.ofOptional(argv, properties);
 ```
