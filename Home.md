@@ -18,3 +18,6 @@ The `Options` API is defined by three main interfaces:
 1. `Args` interface - focal point of your application where all the options are defined and command line arguments are parsed
 1. `Option` interface - provides factory methods for creating simple user options which will be initialized with values from the command line, where appropriate
 1. `BeanOption` interface - 
+
+# Next Step
+[Next Page](https://github.com/easylibs/cmdline-options/wiki/Getting-Started)
