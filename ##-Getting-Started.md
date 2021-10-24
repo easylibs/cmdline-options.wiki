@@ -1,4 +1,4 @@
-## Getting Started with Using `Options`
+## Using `Options`
 Using options package is a two step process
 1. Configure `Options` which will be used to configure the parser
 1. Configure a command line parser `Args` with the user defined `Options`
